@@ -9,12 +9,13 @@ should disappear into the task: large, calm, legible, familiar.
 - **Each place has its own tone**: fridge teal, freezer ice blue, cellar umber, pantry wheat. Tone answers "where".
 - **Warm colours answer "how soon"**: red (past), solid orange (today), amber (1-3 days), yellow (this week). Always paired with words.
 - **One memorable element:** the square days-left badge. Everything else stays quiet (hairline rows, no shadows except the sheet).
-- **Type:** Figtree (variable, self-hosted), one family, 1.2 scale, 17px base. Numerals are tabular.
+- **Type:** Figtree (variable, self-hosted), one family, 1.2 scale. 16px base on phones, 17px on a laptop. Numerals are tabular.
+- **Phone density:** a list row is about 64px so Today fits on one screen (4 items and all places on a 360x700 phone). Laptop keeps more room.
 - **Motion:** only in response to a tap (the sheet slides in, toasts fade). Nothing animates on load. Reduced motion is respected.
 - **Shape:** different radii by role (chips pill, controls 14, groups 20, sheet 28) instead of one radius everywhere.
 
 ## Rules we hold to
-- Tap targets are at least 48px. Primary actions are sticky on phones.
+- Tap targets are at least 48px (rows are 64px on a phone). Primary actions are sticky on phones.
 - Destructive or stock-changing actions offer **Undo**, using Grocy's own transaction undo.
 - No modals for tasks that do not need them; the item sheet is the one exception.
 - Item names come from the database, so text is only ever inserted as text nodes, never as HTML.

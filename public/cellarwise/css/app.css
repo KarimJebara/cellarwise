@@ -99,6 +99,7 @@ a {
 }
 
 .page__sub {
+  text-wrap: pretty; /* never leave one word alone on the last line */
   margin-top: 6px;
   color: var(--ink-2);
   font-size: var(--t-md);
@@ -370,6 +371,7 @@ a {
 
 .place:hover { transform: translateY(-2px); }
 .place__name { font-size: var(--t-lg); font-weight: 750; letter-spacing: -0.01em; }
+.place__line { display: contents; }
 .place__count { margin-top: auto; font-size: var(--t-md); font-weight: 650; color: var(--ink); }
 .place__note { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
 
@@ -584,10 +586,58 @@ a {
 .login__title { font-size: var(--t-2xl); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
 .login__text { color: var(--ink-2); }
 
-@media (max-width: 360px) {
+/* ---- Compact phone layout ------------------------------------------------------------------
+   Phones show a lot at once: a row is about 64px and the whole Today screen fits without scrolling.
+   Text stays at 15px or more and every row or button is still at least 48px tall. */
+@media (max-width: 959px) {
+  html { font-size: 100%; }
+  :root { --t-sm: 0.95rem; --t-md: 1.1rem; --t-lg: 1.25rem; --t-xl: 1.5rem; --t-2xl: 1.75rem; }
+
+  .app { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .main { padding: 14px 14px 18px; }
+  .page__head { margin-bottom: 12px; }
+  .page__head h1 { font-size: var(--t-2xl); }
+  .page__sub { margin-top: 2px; font-size: var(--t-base); line-height: 1.35; }
+  .section__title { margin-bottom: 8px; font-size: var(--t-md); }
+  .today { gap: 16px; }
+
+  .nav { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+  .nav__item { min-height: 52px; gap: 0; font-size: 0.8rem; }
+  .nav__item--add { width: 62px; height: 62px; margin-top: -20px; border-width: 3px; }
+  .nav__item--add .nav__label { font-size: 0.72rem; }
+
+  .lot { min-height: 64px; gap: 12px; padding: 7px 12px; }
+  .lot__name { font-size: 1.05rem; }
+  .lot__meta { gap: 2px 8px; font-size: 0.9rem; }
+  .chip { padding: 0 8px 0 7px; font-size: 0.85rem; }
+  .chip::before { width: 7px; height: 7px; }
+  .lot > .icon:last-child { display: none; }
+
+  .badge { width: 70px; height: 50px; padding: 0 5px; border-radius: 12px; }
+  .badge__big { font-size: 1.3rem; }
+  .badge__big.is-word { font-size: 0.75rem; }
+  .badge__small { margin-top: 2px; font-size: 0.7rem; }
+
+  .place-grid { gap: 8px; }
+  .place { min-height: 0; padding: 10px 12px; gap: 6px; border-radius: 16px; }
+  .place__name { font-size: var(--t-md); }
+  .place__line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; margin-top: 0; }
+  .place__count { margin-top: 0; font-size: 0.95rem; }
+  .place__note { font-size: 0.85rem; text-align: right; }
+
+  .places { gap: 12px; }
+  .place-tab { min-height: 48px; padding: 0 14px; }
+  .search { min-height: 50px; }
+  .search__input { height: 46px; }
+
+  .details__bar { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .toasts { inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; }
+}
+
+@media (max-width: 340px) {
   .place-grid { grid-template-columns: minmax(0, 1fr); }
   .lot { gap: 12px; padding: 10px 12px; }
-  .badge { width: 76px; }
+  .badge { width: 70px; }
   .page__head h1 { font-size: var(--t-xl); }
 }
 

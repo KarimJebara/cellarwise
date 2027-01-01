@@ -43,8 +43,8 @@ Fake demo food, shown on a phone and on a laptop. Everything also has a dark the
 - **Places:** Fridge, Freezer, Cellar, Pantry (whatever you define in Grocy), each with its own tone. One search box finds an item across all places.
 - **Add:** scan a barcode with the phone camera (looks the product up on Open Food Facts) or search by name, then pick how many, where, and a best-before date with one tap.
 - **Item actions:** Used, Opened, Threw away, Move to another place, each with **Undo**.
-- **Built to be easy to read:** 17px base text, 48px+ touch targets, keyboard focus, dark mode, reduced motion.
-- **Phone and laptop:** bottom bar and bottom sheets on a phone; side rail and side panel on a laptop.
+- **Built to be easy to read:** 16px text on phones (17px on a laptop), every row and button at least 48px tall, visible keyboard focus, dark mode, reduced motion.
+- **Phone and laptop:** a compact phone layout (the whole Today screen fits without scrolling) with a bottom bar and bottom sheets; a roomier laptop layout with a side rail and side panel.
 
 ## Run it
 
