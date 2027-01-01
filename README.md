@@ -12,6 +12,31 @@ It is a fork in the open-source sense (full Grocy history, MIT licence) and is k
 > Shopping list, low-stock alerts and an installable app icon are next. Grocy's own interface is untouched
 > and still available at `/`, so nothing is lost.
 
+## Screenshots
+
+Fake demo food, shown on a phone and on a laptop. Everything also has a dark theme.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/phone-today.png" width="230" alt="Today: what to use first, with days-left badges"><br><sub><b>Today</b><br>what to use first</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-item.png" width="230" alt="Item sheet: use, mark opened, throw away, move"><br><sub><b>One item</b><br>use it, or tap More</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-places.png" width="230" alt="Places: fridge, freezer, cellar, pantry"><br><sub><b>Places</b><br>fridge, freezer, cellar</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-add.png" width="230" alt="Add: choose a best-before date, how many, and where"><br><sub><b>Add</b><br>date first, then where</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/laptop-today.png" width="820" alt="Laptop layout with a side rail, the use-first list and the places grid"><br>
+  <sub>On a laptop: side rail, the use-first list and the places grid.</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/laptop-item.png" width="520" alt="On a laptop the item sheet opens as a side panel"><br><sub>On a laptop an item opens in a side panel.</sub></td>
+    <td align="center"><img src="docs/screenshots/phone-today-dark.png" width="230" alt="Dark theme on a phone"><br><sub>Dark theme</sub></td>
+  </tr>
+</table>
+
 ## What it does
 
 - **Today:** the things to use first, sorted by how soon they go off, with a big "days left" badge. Colour and words agree, so it never relies on colour alone.
@@ -29,7 +54,7 @@ You need Docker.
 docker compose up -d
 ```
 
-Open <http://localhost:9283/cellarwise/> and sign in with `admin` / `admin`, then **change the password right away**
+Open **<http://localhost:9283/cellarwise/>** and sign in with `admin` / `admin`, then **change the password right away**
 (Grocy: user menu > Manage users). The compose file only listens on the computer itself (`127.0.0.1`) until you change that,
 so nobody else on your network can reach the default login. To use it from a phone, change the port line to `"9283:80"`
 after you have changed the password.
@@ -48,6 +73,8 @@ Caddy or Cloudflare Tunnel). Without HTTPS, everything except camera scanning st
 Barcode scanning uses the browser's built-in `BarcodeDetector`, which Chrome on Android (for example a Samsung Galaxy) supports.
 
 ## Develop
+
+Live preview while developing: **<http://localhost:8787/cellarwise/>** (run the dev server below; with `DEV_LOGIN=admin:admin` it signs you in automatically).
 
 No build step. The UI is plain ES modules, CSS and one font in [`public/cellarwise/`](public/cellarwise).
 
