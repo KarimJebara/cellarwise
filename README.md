@@ -41,7 +41,7 @@ Fake demo food, shown on a phone and on a laptop. Everything also has a dark the
 
 - **Today:** the things to use first, sorted by how soon they go off, with a big "days left" badge. Colour and words agree, so it never relies on colour alone.
 - **Places:** Fridge, Freezer, Cellar, Pantry (whatever you define in Grocy), each with its own tone. One search box finds an item across all places.
-- **Add:** scan a barcode with the phone camera (looks the product up on Open Food Facts) or search by name, then pick how many, where, and a best-before date with one tap.
+- **Add:** scan a barcode with the phone camera or search by name, then pick how many, where, and a best-before date with one tap. Scanned products are named exactly as on the pack, with brand and size (for example "K-Classic Skyr natur 500 g"). See [Product lookup](#product-lookup).
 - **Item actions:** Used, Opened, Threw away, Move to another place, each with **Undo**.
 - **Built to be easy to read:** 16px text on phones (17px on a laptop), every row and button at least 48px tall, visible keyboard focus, dark mode, reduced motion.
 - **Phone and laptop:** a compact phone layout (the whole Today screen fits without scrolling) with a bottom bar and bottom sheets; a roomier laptop layout with a side rail and side panel.
@@ -82,6 +82,19 @@ Over HTTPS, Cellarwise is an installable web app (manifest, icons and a small se
 Chrome, then menu (three dots) > **Install app**. It gets its own icon and opens full screen with no browser bar. If a plain
 "shortcut" was added before, remove it and install again, since a shortcut always opens in the browser. On a plain `http://`
 address (other than `localhost`) browsers only offer a shortcut.
+
+### Product lookup
+
+When you scan a barcode that is not in your pantry yet, the app asks [Open Food Facts](https://world.openfoodfacts.org), a free
+community database, for the product and pre-fills its name as brand + name + pack size. You confirm it and choose a date; nothing
+is saved until you do. It covers a large share of supermarket own brands (for example Aldi, Lidl and Kaufland) across Europe.
+
+- Reads EAN-13, EAN-8, UPC-A/UPC-E, and QR codes that carry a product number (GS1 Digital Link). A misread (wrong check digit) is
+  ignored and the camera keeps scanning.
+- Codes starting with `2` are a shop's own labels (deli, bakery, loose items). They are not unique, so they are never looked up.
+- Only the barcode number is sent to `world.openfoodfacts.org`, straight from the browser (the page's Content-Security-Policy allows
+  that one host). If a product is missing you can type a name, and you can add it to Open Food Facts yourself to help everyone.
+- If the database can't be reached, you can still name the item by hand.
 
 ## Develop
 

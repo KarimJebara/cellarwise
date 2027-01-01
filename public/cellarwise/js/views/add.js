@@ -1,6 +1,7 @@
 // Add stock: find or scan a product, then say how many, where, and until when.
 import { api, transactionOf } from '../api.js';
 import { scanningSupport, startScanner } from '../scan.js';
+import { LookupError, barcodeVariants, isStoreInternal, lookupProduct, normaliseScan } from '../barcode.js';
 import { formatAmount, formatDay, inDays } from '../model.js';
 import { createStepper, pageHead } from '../components.js';
 import { h, icon, clear, toast } from '../ui.js';
@@ -15,7 +16,7 @@ const QUICK_DATES = [
 const MAX_RESULTS = 8;
 
 const looksLikeBarcode = (text) => /^\d{8,14}$/.test(text);
-const isOutage = (err) => err.status === 0 || err.status === 401 || err.status >= 500;
+const NOT_A_PRODUCT = 'That isn’t a product barcode. Point the camera at the barcode on the pack.';
 
 /** `productId` (optional) comes from the route: #/add/12 starts on that product. Returns a cleanup function. */
 export function renderAdd(root, ctx, productId) {
@@ -69,7 +70,7 @@ export function renderAdd(root, ctx, productId) {
     setError('');
     syncScanButton();
     try {
-      const started = await startScanner(video, handleCode, () => {
+      const started = await startScanner(video, onScan, () => {
         scanner = null;
         scanPanel.hidden = true;
         setNote('The camera stopped. Tap Scan to start it again.');
@@ -97,19 +98,49 @@ export function renderAdd(root, ctx, productId) {
     syncScanButton();
   }
 
+  /** A camera read. Misreads and QR codes that are not products are ignored and scanning carries on. */
+  function onScan(raw) {
+    const code = normaliseScan(raw);
+    if (code) handleCode(code);
+    else setNote(NOT_A_PRODUCT);
+  }
+
+  function handleTyped(text) {
+    const code = normaliseScan(text);
+    if (code) handleCode(code);
+    else setError('That barcode number doesn’t look right. Check the digits and try again.');
+  }
+
   async function handleCode(code) {
     const mine = ++lookupToken;
     stopScan(); // one code at a time: no racing lookups, and the camera isn't kept on
     setError('');
     setNote(`Looking up ${code}…`);
     try {
-      const found = await findByBarcode(code);
+      const known = await findLocally(code);
       if (mine !== lookupToken || disposed) return;
-      if (found) {
-        chooseProduct(found);
+      if (known) return chooseProduct(known);
+
+      if (isStoreInternal(code)) {
+        startNew('', code);
+        setNote('This is a shop’s own label code (deli, bakery, loose items), so it can’t be looked up. Give it a name to save it.');
+        return;
+      }
+      let online = null;
+      let lookupFailed = '';
+      try {
+        online = await lookupProduct(code);
+      } catch (err) {
+        if (!(err instanceof LookupError)) throw err;
+        lookupFailed = err.message;
+      }
+      if (mine !== lookupToken || disposed) return;
+      if (online) {
+        startNew(online.name, code);
+        setNote(`Found it${online.stores ? ` (sold at ${online.stores})` : ''}. Check the name, then choose the date.`);
       } else {
         startNew('', code);
-        setNote('We don’t know this barcode yet. Give it a name to save it.');
+        setNote(lookupFailed ? `${lookupFailed} Give it a name to save it.` : 'We don’t know this barcode yet. Give it a name to save it.');
       }
     } catch (err) {
       if (mine !== lookupToken || disposed) return;
@@ -118,33 +149,17 @@ export function renderAdd(root, ctx, productId) {
     }
   }
 
-  /** Try the barcode as read, and the common UPC-A / EAN-13 spellings of it. */
-  async function findByBarcode(code) {
-    const variants = [code];
-    if (code.length === 13 && code.startsWith('0')) variants.push(code.slice(1));
-    if (code.length === 12) variants.push(`0${code}`);
-
-    const byCode = async (value) => {
+  /** A product already in this pantry, under any common spelling of the barcode. */
+  async function findLocally(code) {
+    for (const value of barcodeVariants(code)) {
       try {
-        return (await api.productByBarcode(value))?.product ?? null;
+        const match = (await api.productByBarcode(value))?.product;
+        if (match) return match;
       } catch (err) {
-        if (err.status === 400 || err.status === 404) return null; // not known here
-        throw err;
+        if (err.status !== 400 && err.status !== 404) throw err; // 400/404 = not known here
       }
-    };
-
-    for (const value of variants) {
-      const known = await byCode(value);
-      if (known) return known;
     }
-    try {
-      await api.lookupBarcode(code); // asks Open Food Facts and creates the product if it's found
-    } catch (err) {
-      if (isOutage(err)) throw err; // "not found" and "no lookup set up" fall through to "new item"
-    }
-    const created = await byCode(code);
-    if (created) await ctx.refresh({ quiet: true }).catch(() => {});
-    return created;
+    return null;
   }
 
   // ---- choosing a product ------------------------------------------------------------------
@@ -185,7 +200,7 @@ export function renderAdd(root, ctx, productId) {
       drawResults();
     },
     onKeydown: (e) => {
-      if (e.key === 'Enter' && looksLikeBarcode(searchInput.value.trim())) handleCode(searchInput.value.trim());
+      if (e.key === 'Enter' && looksLikeBarcode(searchInput.value.trim())) handleTyped(searchInput.value.trim());
     },
   });
   const resultsEl = h('div', { class: 'results' });
@@ -215,7 +230,7 @@ export function renderAdd(root, ctx, productId) {
     resultsEl.append(...rows);
     if (all.length > MAX_RESULTS) resultsEl.append(h('p', { class: 'hint' }, `Showing ${MAX_RESULTS} of ${all.length}. Keep typing to narrow it down.`));
     if (looksLikeBarcode(typed)) {
-      resultsEl.append(h('button', { class: 'result result--new', type: 'button', onClick: () => handleCode(typed) }, icon('scan', 18), `Look up barcode ${typed}`));
+      resultsEl.append(h('button', { class: 'result result--new', type: 'button', onClick: () => handleTyped(typed) }, icon('scan', 18), `Look up barcode ${typed}`));
     }
     resultsEl.append(
       h('button', { class: 'result result--new', type: 'button', onClick: () => startNew(typed, '') }, icon('add', 18), all.length ? `None of these? Add “${typed}” as new` : `Add “${typed}” as a new item`),

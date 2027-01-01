@@ -1,7 +1,7 @@
 // Camera barcode scanning using the browser's built-in BarcodeDetector (Chrome on Android).
 // Needs a secure context (https or localhost) for camera access.
 
-const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39'];
+const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'qr_code', 'data_matrix', 'code_128', 'code_39'];
 const REPEAT_AFTER_MS = 3000;
 
 export function scanningSupport() {

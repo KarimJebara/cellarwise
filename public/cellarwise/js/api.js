@@ -105,7 +105,6 @@ export const api = {
   undo: (transactionId) => post(`/stock/transactions/${transactionId}/undo`),
 
   productByBarcode: (code) => get(`/stock/products/by-barcode/${encodeURIComponent(code)}`),
-  lookupBarcode: (code) => get(`/stock/barcodes/external-lookup/${encodeURIComponent(code)}?add=true`),
 
   createProduct: ({ name, placeId, unitId }) =>
     post('/objects/products', {
