@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../public/cellarwise/', import.meta.url));
-const manifest = JSON.parse(readFileSync(root + 'manifest.webmanifest', 'utf8'));
+const manifest = JSON.parse(readFileSync(root + 'manifest.json', 'utf8'));
 
 test('manifest makes the app installable as a standalone app', () => {
   assert.equal(manifest.display, 'standalone');
@@ -23,7 +23,7 @@ test('manifest icons exist and cover 192, 512 and maskable', () => {
 
 test('index.html links the manifest, icons and service worker', () => {
   const html = readFileSync(root + 'index.html', 'utf8');
-  assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
+  assert.match(html, /rel="manifest" href="manifest\.json"/);
   assert.match(html, /rel="apple-touch-icon"/);
   assert.match(html, /src="js\/pwa\.js"/);
   assert.ok(existsSync(root + 'sw.js'));
