@@ -74,7 +74,7 @@ Browsers only allow camera access on secure pages. `localhost` counts, but a pla
 phone does not. Put Cellarwise behind HTTPS (for example [Tailscale Serve](https://tailscale.com/kb/1242/tailscale-serve),
 Caddy or Cloudflare Tunnel). Without HTTPS, everything except camera scanning still works, and you can type a barcode.
 
-Barcode scanning uses the browser's built-in `BarcodeDetector`, which Chrome on Android (for example a Samsung Galaxy) supports.
+Barcode scanning uses the browser's built-in `BarcodeDetector`, which Chrome on Android supports.
 
 ## Develop
 

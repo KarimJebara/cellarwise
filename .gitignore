@@ -5,6 +5,3 @@ embedded.txt
 
 # Cellarwise local deployment data
 /config/
-
-# taste-skill scratch output
-/.taste-skill/

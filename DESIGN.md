@@ -1,6 +1,6 @@
 # Cellarwise design notes
 
-**Who and what for:** someone cataloguing and checking household food on a phone (Samsung S25) and a laptop. The job is
+**Who and what for:** someone cataloguing and checking household food on a phone and a laptop. The job is
 "what do we have, where is it, what should we eat first, and add what I just bought". This is a tool you use every day, so it
 should disappear into the task: large, calm, legible, familiar.
 
@@ -22,9 +22,9 @@ should disappear into the task: large, calm, legible, familiar.
 - Copy names the action ("Used 1", "Add 2 to Fridge"), errors say what happened and what to do.
 
 ## How this was checked
-Principles were adapted from the written guidance of `anthropics/skills` (frontend-design), `pbakaus/impeccable` ("operate" and
-"craft floor") and `Leonxlnx/taste-skill` (workspace direction). At the owner's request the tools were also run, after their scripts
-were read first: taste-skill's `style` and `look` (five viewport sizes, large-text reflow) and impeccable's `detect` and
-`measure align` (live page at phone and laptop sizes, WCAG contrast). Their reports drove concrete fixes: contrast on the
-days-left badge and bar labels, the 320px reflow, visible focus, a 16px minimum text size, and 3:1 edges on controls.
-Nothing from those repositories is bundled in this repo. An independent design review and a code and security review fed the rest.
+Principles were adapted from published frontend and interface design guidance (workspace-style direction, an "operate" and
+"craft floor" checklist). The built UI was then checked with an automated design detector and alignment measurement on live
+pages at phone and laptop sizes (320, 360, 390 and 1440px), WCAG contrast calculations, a large-text reflow test, and manual
+review. That drove concrete fixes: contrast on the days-left badge and bar labels, the 320px reflow, visible focus, a 16px
+minimum text size, and 3:1 edges on controls. A code review and a security review covered the rest. Nothing from any
+external design tooling is bundled in this repo.
