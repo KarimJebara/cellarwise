@@ -54,7 +54,11 @@ You need Docker.
 docker compose up -d
 ```
 
-Open **<http://localhost:9283/cellarwise/>** and sign in with `admin` / `admin`, then **change the password right away**
+**First start:** the database is created by the first request to the home page, so open <http://localhost:9283/> once and wait
+a few seconds **before** anything else. If you go straight to the sign-in page you get a "500 error" and an empty database
+file; restarting and opening `/` first fixes it.
+
+Then open **<http://localhost:9283/cellarwise/>** and sign in with `admin` / `admin`, then **change the password right away**
 (Grocy: user menu > Manage users). The compose file only listens on the computer itself (`127.0.0.1`) until you change that,
 so nobody else on your network can reach the default login. To use it from a phone, change the port line to `"9283:80"`
 after you have changed the password.
