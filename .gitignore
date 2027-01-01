@@ -2,3 +2,9 @@ embedded.txt
 /.release
 /packages
 /public/packages
+
+# Cellarwise local deployment data
+/config/
+
+# taste-skill scratch output
+/.taste-skill/

@@ -1,0 +1,22 @@
+# Cellarwise = Grocy + the new UI. Data lives in ./config (back it up).
+#   docker compose up -d   ->   http://localhost:9283/cellarwise/
+#
+# Grocy starts with the login admin / admin. The port below is bound to THIS computer only
+# (127.0.0.1), so nobody else can reach that default login. Change the password before you open
+# it up to other devices: Grocy > user menu > Manage users.
+services:
+  cellarwise:
+    # Pinned to the version this was tested with. Update on purpose: docker compose pull
+    image: lscr.io/linuxserver/grocy:v4.7.1-ls354
+    container_name: cellarwise
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin # set your own: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+    volumes:
+      - ./config:/config
+      - ./public/cellarwise:/app/www/public/cellarwise:ro
+    ports:
+      # To use it from a phone on your home network, change this to "9283:80" AFTER changing the password.
+      - "127.0.0.1:9283:80"
+    restart: unless-stopped

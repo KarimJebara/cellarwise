@@ -1,0 +1,119 @@
+/* Cellarwise design tokens.
+   Direction: a cold-store world. Cool, slightly green neutrals; every place has its own tone
+   (fridge teal, freezer ice, cellar umber, pantry wheat). Colour means something: tone = where,
+   warm/red = use soon. Type is large on purpose. */
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../fonts/figtree-latin-wght.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and ink */
+  --ground: #f1f4f2;
+  --surface: #ffffff;
+  --surface-2: #f6f8f7;
+  --ink: #15231f;
+  --ink-2: #475852;
+  --ink-3: #5a6a64;
+  --line: #d8e0dc; /* hairlines between rows */
+  --edge: #7b8a84; /* edges of things you can touch: 3:1 or better */
+  --line-soft: #e7ede9;
+  --focus: #1b5e4e;
+
+  /* Actions */
+  --accent: #1b5e4e;
+  --accent-hover: #154c3f;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcede7;
+
+  /* Places */
+  --fridge: #23706d;
+  --fridge-soft: #dcefed;
+  --freezer: #3568a8;
+  --freezer-soft: #e0eaf7;
+  --cellar: #765640;
+  --cellar-soft: #f0e6dd;
+  --pantry: #7d5709;
+  --pantry-soft: #f6edd2;
+  --herb: #566f28;
+  --herb-soft: #e9efd9;
+
+  /* Urgency (always paired with words, never colour alone) */
+  --bad: #ad2a20;
+  --bad-soft: #fbe6e3;
+  --warn: #95420a;
+  --warn-soft: #fceadb;
+  --warn-solid: #a84607;
+  --week: #6b5200;
+  --week-soft: #f7efcd;
+
+  /* Type */
+  --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --t-sm: 0.95rem; /* 16px: the smallest text we use */
+  --t-base: 1rem;
+  --t-md: 1.2rem;
+  --t-lg: 1.44rem;
+  --t-xl: 1.73rem;
+  --t-2xl: 2.15rem;
+
+  /* Shape and depth */
+  --r-chip: 999px;
+  --r-control: 14px;
+  --r-group: 20px;
+  --r-sheet: 28px;
+  --shadow-sheet: 0 -10px 40px rgb(10 25 20 / 0.18);
+  --scrim: rgb(10 22 18 / 0.5);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms;
+  --t-sheet: 260ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ground: #0f1715;
+    --surface: #17221f;
+    --surface-2: #1c2926;
+    --ink: #e9f1ed;
+    --ink-2: #b3c3bc;
+    --ink-3: #8b9c95;
+    --line: #2b3b36;
+    --edge: #6f837b;
+    --line-soft: #22302c;
+    --focus: #7fd0b8;
+
+    --accent: #7fd0b8;
+    --accent-hover: #98dcc7;
+    --accent-ink: #0d1c18;
+    --accent-soft: #1d332c;
+
+    --fridge: #6fcac5;
+    --fridge-soft: #16302e;
+    --freezer: #8db8ee;
+    --freezer-soft: #182a3f;
+    --cellar: #d2a98a;
+    --cellar-soft: #2d2219;
+    --pantry: #e0b75a;
+    --pantry-soft: #2e2510;
+    --herb: #acc977;
+    --herb-soft: #222c14;
+
+    --bad: #ff9c90;
+    --bad-soft: #3a1a17;
+    --warn: #ffb273;
+    --warn-soft: #382313;
+    --warn-solid: #e07a26;
+    --week: #ecd066;
+    --week-soft: #332b0d;
+
+    --shadow-sheet: 0 -10px 40px rgb(0 0 0 / 0.5);
+    --scrim: rgb(0 0 0 / 0.62);
+  }
+}
