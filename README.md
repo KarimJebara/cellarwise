@@ -76,6 +76,13 @@ Caddy or Cloudflare Tunnel). Without HTTPS, everything except camera scanning st
 
 Barcode scanning uses the browser's built-in `BarcodeDetector`, which Chrome on Android supports.
 
+### Install it as an app on a phone
+
+Over HTTPS, Cellarwise is an installable web app (manifest, icons and a small service worker are included). On Android, open it in
+Chrome, then menu (three dots) > **Install app**. It gets its own icon and opens full screen with no browser bar. If a plain
+"shortcut" was added before, remove it and install again, since a shortcut always opens in the browser. On a plain `http://`
+address (other than `localhost`) browsers only offer a shortcut.
+
 ## Develop
 
 Live preview while developing: **<http://localhost:8787/cellarwise/>** (run the dev server below; with `DEV_LOGIN=admin:admin` it signs you in automatically).
